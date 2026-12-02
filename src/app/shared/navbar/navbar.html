@@ -1,0 +1,30 @@
+<header class="nav-glass">
+  <nav class="navbar navbar-expand">
+    <div class="container">
+
+      <a class="brand navbar-brand" routerLink="/" fragment="inicio">
+        <span class="brand-sh">{{ marca }}</span>
+        <span class="brand-dot"></span>
+        <span class="brand-detalle">{{ detalle }}</span>
+      </a>
+
+      <ul class="navbar-nav ms-auto align-items-center d-none d-lg-flex">
+        <li class="nav-item"><a class="nav-link" routerLink="/" fragment="sobre-mi" appTrackearClick data-trackear-tag="navbar, sobre-mi">Sobre mí</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/" fragment="proyectos" appTrackearClick data-trackear-tag="navbar, proyectos">Proyectos</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/" fragment="servicios" appTrackearClick data-trackear-tag="navbar, servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/" fragment="bitacora" appTrackearClick data-trackear-tag="navbar, bitacora">Bitácora</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/muro" appTrackearClick data-trackear-tag="navbar, muro" routerLinkActive="active">Muro</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/panel" appTrackearClick data-trackear-tag="navbar, panel" routerLinkActive="active">Panel</a></li>
+
+        <li class="nav-item" *ngIf="usuario$ | async as usuario; else conAcceso">
+          <button type="button" class="nav-link boton-link" (click)="salir()">Salir ({{ usuario }})</button>
+        </li>
+        <ng-template #conAcceso>
+          <li class="nav-item"><a class="nav-link" routerLink="/acceso" routerLinkActive="active">Acceso</a></li>
+        </ng-template>
+      </ul>
+
+      <a class="btn-cta ms-auto ms-lg-3" routerLink="/" fragment="contacto" appTrackearClick data-trackear-tag="navbar, inicia-tu-proyecto">Inicia tu proyecto</a>
+    </div>
+  </nav>
+</header>

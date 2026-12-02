@@ -1,0 +1,36 @@
+<section id="mapa" class="mapa wrap">
+  <header class="sec-head">
+    <p class="microlabel">04 · Mapa</p>
+    <h2 class="sec-title">
+      <span class="soft">Dónde nacen</span>
+      <span class="text-gradient">mis ideas</span><span class="accent">.</span>
+    </h2>
+    <p class="sec-sub">Haz clic en el marcador para ver el detalle.</p>
+  </header>
+
+  <div class="glass marco">
+    <mgl-map *ngIf="tieneToken; else sinToken"
+             class="caja-mapa"
+             [style]="estilo"
+             [zoom]="zoom"
+             [center]="centro"
+             [accessToken]="token">
+
+      <mgl-marker *ngFor="let lugar of lugares" [lngLat]="lugar.coordenadas">
+        <button type="button" class="pin" aria-label="Ver detalle del lugar" (click)="seleccionar(lugar)"></button>
+      </mgl-marker>
+
+      <mgl-popup *ngIf="seleccionado" [lngLat]="seleccionado.coordenadas" (popupClose)="cerrar()">
+        <h4 class="pop-titulo">{{ seleccionado.nombre }}</h4>
+        <p class="pop-texto">{{ seleccionado.detalle }}</p>
+      </mgl-popup>
+    </mgl-map>
+
+    <ng-template #sinToken>
+      <div class="sin-token">
+        <p class="microlabel">Mapa sin activar</p>
+        <p>Pega tu token público de Mapbox en <code>mapa.ts</code> para ver el mapa interactivo.</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

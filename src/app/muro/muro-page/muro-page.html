@@ -1,0 +1,41 @@
+<section class="muro wrap">
+  <header class="sec-head">
+    <p class="microlabel">Muro de ideas</p>
+    <h1 class="sec-title">
+      <span class="soft">Propón una idea.</span>
+      <span class="text-gradient">Vota las mejores</span><span class="accent">.</span>
+    </h1>
+    <p class="sec-sub">Cada idea tiene sus propios votos a favor y en contra, guardados en el estado global.</p>
+  </header>
+
+  <div class="row g-4">
+
+    <div class="col-lg-5">
+      <!-- Componente hijo con formulario: el padre "recibe" su evento con (ideaCreada) -->
+      <app-idea-form (ideaCreada)="agregar($event)"></app-idea-form>
+      <p class="estado microlabel mt-3" *ngIf="mensaje()">{{ mensaje() }}</p>
+    </div>
+
+    <div class="col-lg-7">
+      <div class="glass lista p-4">
+        <p class="microlabel mb-3">{{ (ideas$ | async)?.length ?? 0 }} ideas en el muro</p>
+
+        <ul class="list-unstyled mb-0">
+          <li class="idea" *ngFor="let idea of ideas$ | async; trackBy: porId">
+            <div class="idea-cuerpo">
+              <h3 class="idea-titulo">{{ idea.titulo }}</h3>
+              <p class="idea-texto">{{ idea.descripcion }}</p>
+            </div>
+
+            <div class="votos">
+              <button type="button" class="voto favor" (click)="votarFavor(idea.id)">▲ {{ idea.votosFavor }}</button>
+              <button type="button" class="voto contra" (click)="votarContra(idea.id)">▼ {{ idea.votosContra }}</button>
+              <button type="button" class="borrar" (click)="eliminar(idea.id)">Eliminar</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>

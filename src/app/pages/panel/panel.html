@@ -1,0 +1,32 @@
+<section class="panel-privado wrap">
+  <header class="sec-head">
+    <p class="microlabel">Ruta protegida por un Guard</p>
+    <h1 class="sec-title">
+      <span class="soft">Hola,</span>
+      <span class="text-gradient">{{ (usuario$ | async) ?? 'visitante' }}</span><span class="accent">.</span>
+    </h1>
+    <p class="sec-sub">Aquí ves lo que tu navegador guardó en Dexie y la actividad registrada con Redux.</p>
+  </header>
+
+  <div class="glass caja p-4 mb-4">
+    <app-tracking-contadores />
+  </div>
+
+  <div class="glass caja p-4">
+    <p class="microlabel mb-3">Ideas guardadas en Dexie · {{ (ideasGuardadas$ | async)?.length ?? 0 }}</p>
+
+    <p class="vacio" *ngIf="((ideasGuardadas$ | async)?.length ?? 0) === 0">
+      Aún no hay ideas guardadas. Abre el muro, inicia la API y publica una idea.
+    </p>
+
+    <ul class="list-unstyled mb-0">
+      <li class="fila" *ngFor="let idea of ideasGuardadas$ | async">
+        <span class="num">#{{ idea.id }}</span>
+        <div>
+          <h3 class="fila-titulo">{{ idea.titulo }}</h3>
+          <p class="fila-texto">{{ idea.descripcion }}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

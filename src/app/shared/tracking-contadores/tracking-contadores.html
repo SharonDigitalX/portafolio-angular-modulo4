@@ -1,0 +1,15 @@
+<div class="tracking">
+  <p class="microlabel">
+    Actividad de esta sesión ·
+    <strong class="numero" [@pulso]="(total$ | async) ?? 0">{{ (total$ | async) ?? 0 }}</strong> clics
+  </p>
+
+  <p class="ayuda" *ngIf="((total$ | async) ?? 0) === 0">Haz clic en los enlaces y botones: cada etiqueta de seguimiento suma aquí.</p>
+
+  <ul class="tags">
+    <li class="tag" *ngFor="let c of contadores$ | async">
+      {{ c.tag }}
+      <strong class="numero" [@pulso]="c.cantidad">{{ c.cantidad }}</strong>
+    </li>
+  </ul>
+</div>

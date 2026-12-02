@@ -1,0 +1,14 @@
+{
+  "name": "api-portafolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API Express simple (array en memoria) para el portafolio de Sharon Huaca",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+.tracking { display: flex; flex-direction: column; gap: 0.8rem; align-items: center; }
+.numero { display: inline-block; color: var(--text); }
+.ayuda { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.tags { justify-content: center; }
+.tag { color: var(--text); }

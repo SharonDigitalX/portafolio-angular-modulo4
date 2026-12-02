@@ -1,0 +1,36 @@
+.mapa { padding-block: 4rem 3rem; }
+
+.marco { overflow: hidden; padding: 0.6rem; }
+
+.caja-mapa {
+  display: block;
+  height: 26rem;
+  border-radius: 1.1rem;
+  overflow: hidden;
+}
+
+.pin {
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  background: var(--gradient-cta);
+  box-shadow: 0 0 20px var(--magenta);
+  cursor: pointer;
+}
+
+.pop-titulo { margin: 0 0 0.3rem; color: #090a16; font-size: 1rem; font-weight: 700; }
+.pop-texto { margin: 0; color: #2a2145; font-size: 0.85rem; }
+
+.sin-token {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 14rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--muted);
+}
+.sin-token p { margin: 0; }

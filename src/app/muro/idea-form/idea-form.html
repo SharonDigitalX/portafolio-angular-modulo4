@@ -1,0 +1,32 @@
+<form class="glass formulario p-4" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+  <p class="microlabel mb-3">Proponer una idea</p>
+
+  <div class="mb-3">
+    <label class="form-label microlabel" for="titulo">Título</label>
+    <input id="titulo" type="text" class="form-control" formControlName="titulo"
+           placeholder="Mínimo 3 palabras" />
+
+    <small class="error" *ngIf="titulo.hasError('required') && titulo.touched">
+      El título es obligatorio.
+    </small>
+    <small class="error" *ngIf="titulo.hasError('minPalabras')">
+      Escribe al menos {{ titulo.getError('minPalabras').requerido }} palabras
+      (llevas {{ titulo.getError('minPalabras').actual }}).
+    </small>
+  </div>
+
+  <div class="mb-4">
+    <label class="form-label microlabel" for="descripcion">Descripción</label>
+    <input id="descripcion" type="text" class="form-control" formControlName="descripcion"
+           placeholder="¿De qué trata? (máx. 140 caracteres)" />
+
+    <small class="error" *ngIf="descripcion.hasError('required') && descripcion.touched">
+      La descripción es obligatoria.
+    </small>
+    <small class="error" *ngIf="descripcion.hasError('maxlength')">
+      Máximo 140 caracteres.
+    </small>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100">Publicar en el muro</button>
+</form>

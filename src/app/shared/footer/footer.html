@@ -1,0 +1,15 @@
+<footer id="contacto" class="contacto wrap">
+  <div class="glass cta-panel">
+    <p class="microlabel">05 · Contacto</p>
+    <h2 class="sec-title">
+      <span class="soft">Las nuevas ideas comienzan</span>
+      <span class="text-gradient">conversando</span><span class="accent">.</span>
+    </h2>
+    <p class="sec-sub">¿Tienes una idea? Podemos explorarla.</p>
+    <a class="btn-grande" [href]="'mailto:' + correo" appTrackearClick data-trackear-tag="contacto, correo">Inicia tu proyecto</a>
+  </div>
+
+  <app-tracking-contadores />
+
+  <p class="pie microlabel">© {{ anio }} {{ autora }} · Hecho con Angular, TypeScript y Bootstrap</p>
+</footer>

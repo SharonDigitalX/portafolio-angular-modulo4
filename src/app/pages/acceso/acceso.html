@@ -1,0 +1,19 @@
+<section class="acceso wrap">
+  <div class="glass caja p-4 p-md-5">
+    <p class="microlabel">Acceso · modo demostración</p>
+    <h1 class="sec-title">
+      <span class="soft">Panel</span>
+      <span class="text-gradient">privado</span><span class="accent">.</span>
+    </h1>
+    <p class="sec-sub mb-4">
+      Esta ruta está protegida con un Guard. Escribe un nombre para entrar
+      (no se envía a ningún servidor).
+    </p>
+
+    <label class="form-label microlabel" for="nombre">Nombre</label>
+    <input #nombre id="nombre" type="text" class="form-control mb-3" placeholder="Tu nombre"
+           (keyup.enter)="entrar(nombre.value)" />
+
+    <button type="button" class="btn btn-primary" (click)="entrar(nombre.value)">Entrar al panel</button>
+  </div>
+</section>
